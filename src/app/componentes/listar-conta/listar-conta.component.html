@@ -1,6 +1,14 @@
 <h2>Lista de Contas</h2>
 
-<table border="1" cellspacing="0" cellpadding="5">
+<div *ngIf="contas.length === 0" class="sem-contas">
+  <p>🚫 Não existem contas cadastradas.</p>
+</div>
+<!-- Mensagem de sucesso -->
+<div *ngIf="mensagemSucesso" class="alert-sucesso">
+  {{ mensagemSucesso }}
+</div>
+
+<table *ngIf="contas.length > 0" border="1" cellspacing="0" cellpadding="5">
   <thead>
     <tr>
       <th>ID</th>
@@ -15,6 +23,8 @@
       <th>Data Abertura</th>
       <th>Data Encerramento</th>
       <th>Ativa</th>
+      <th>Excluir</th>
+      <th>Encerrar</th>
     </tr>
   </thead>
   <tbody>
@@ -31,6 +41,53 @@
       <td>{{ conta.dataAbertura }}</td>
       <td>{{ conta.dataEncerramento || '-' }}</td>
       <td>{{ conta.ative ? 'Sim' : 'Não' }}</td>
+      <td>
+        <button class="btn-excluir" (click)="abrirModal(conta)">✖</button>
+      </td>
+      <!-- Botão Encerrar -->
+      <td>
+        <button
+          class="btn-encerrar"
+          (click)="abrirModalEncerrar(conta)"
+          [disabled]="conta.dataEncerramento"
+        >
+          Encerrar
+        </button>
+      </td>
+
+
     </tr>
   </tbody>
 </table>
+
+<!-- Modal de confirmação para Exclusão -->
+<div class="modal" *ngIf="contaSelecionada">
+  <div class="modal-content">
+    <h3>Confirmação</h3>
+    <p>
+      Tem certeza que deseja excluir a conta número
+      <strong>{{ contaSelecionada.numeroConta }}</strong>
+      do cliente <strong>{{ contaSelecionada.cliente.nomeCliente }}</strong>?
+    </p>
+    <div class="modal-actions">
+      <button class="btn-confirmar" (click)="confirmarExclusao()">Confirmar</button>
+      <button class="btn-cancelar" (click)="fecharModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de confirmação para Encerrar Conta (padronizado) -->
+<div class="modal" *ngIf="contaParaEncerrar">
+  <div class="modal-content">
+    <h3>Confirmação</h3>
+    <p>
+      Tem certeza que deseja encerrar a conta número
+      <strong>{{ contaParaEncerrar.numeroConta }}</strong>
+      do cliente <strong>{{ contaParaEncerrar.cliente.nomeCliente }}</strong>?
+    </p>
+    <div class="modal-actions">
+      <button class="btn-confirmar" (click)="confirmarEncerramento()">Confirmar</button>
+      <button class="btn-cancelar" (click)="fecharModalEncerrar()">Cancelar</button>
+    </div>
+  </div>
+</div>

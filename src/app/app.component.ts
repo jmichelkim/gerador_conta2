@@ -5,11 +5,19 @@ import { ListarContaComponent } from "./componentes/listar-conta/listar-conta.co
 import { CriarContaComponent } from "./componentes/criar-conta/criar-conta.component";
 import { Conta } from './interfaces/conta';
 import { ContaService } from './services/conta.service';
+import { TelaPrincipalComponent } from './componentes/tela-principal/tela-principal.component';
+import { TelaContaComponent } from './componentes/tela-conta/tela-conta.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HttpClientModule, ListarContaComponent, CriarContaComponent],
+  imports: [
+    RouterOutlet,
+    HttpClientModule,
+    ListarContaComponent,
+    CriarContaComponent,
+    TelaPrincipalComponent,
+    TelaContaComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

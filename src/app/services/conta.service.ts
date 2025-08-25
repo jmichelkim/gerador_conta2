@@ -26,5 +26,15 @@ export class ContaService {
     });
   }
 
+  // Deleta uma conta pelo ID
+  excluirConta(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  // Encerra uma conta pelo ID
+  encerrarConta(id: number): Observable<any> {
+  return this.http.patch(`${this.apiUrl}/${id}`, {}); // Ajuste conforme sua API
+}
+
 
 }

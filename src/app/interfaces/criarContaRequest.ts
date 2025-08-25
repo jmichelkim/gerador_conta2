@@ -1,6 +1,6 @@
 export interface CriarContaRequest {
   nome: string;
-  cpf: number;
+  cpf: string;
   endereco: string;
   telefone: string;
   cep: string;
