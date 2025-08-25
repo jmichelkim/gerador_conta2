@@ -60,7 +60,7 @@ export class CriarContaComponent {
   criarContaPronta() {
 
     const novaConta: CriarContaRequest  = {
-      nome: 'Jorge Kim',
+      nome: 'Jose Silva Ramos',
       cpf: '123456789',
       endereco: 'Rua das Palmeiras, 100',
       telefone: '(11) 99999-9999',
