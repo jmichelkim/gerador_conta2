@@ -4,9 +4,14 @@
   <p>🚫 Não existem contas cadastradas.</p>
 </div>
 <!-- Mensagem de sucesso -->
-<div *ngIf="mensagemSucesso" class="alert-sucesso">
+<!-- <div *ngIf="mensagemSucesso" class="alert-sucesso">
+  {{ mensagemSucesso }}
+</div> -->
+
+<div *ngIf="mensagemSucesso" class="alert alert-success mt-2">
   {{ mensagemSucesso }}
 </div>
+
 
 <table *ngIf="contas.length > 0" border="1" cellspacing="0" cellpadding="5">
   <thead>
@@ -25,6 +30,7 @@
       <th>Ativa</th>
       <th>Excluir</th>
       <th>Encerrar</th>
+      <th>Alterar</th>      
     </tr>
   </thead>
   <tbody>
@@ -54,8 +60,9 @@
           Encerrar
         </button>
       </td>
-
-
+      <td>
+        <button class="btn-alterar" (click)="abrirModalAlterar(conta)">Alterar</button>
+      </td>
     </tr>
   </tbody>
 </table>
@@ -91,3 +98,132 @@
     </div>
   </div>
 </div>
+
+<!-- Modal Alterar Conta -->
+<div class="modal" *ngIf="modalAlterarAberto && contaParaAlterar">
+  <div class="modal-content">
+    <span class="close" (click)="fecharModalAlterar()">&times;</span>
+
+    <h1>Alteração de Conta Pessoa Física</h1>
+
+    <form (ngSubmit)="alterarConta(contaForm)" #contaForm="ngForm" class="form-container">
+
+      <!-- Nome -->
+      <div class="form-group">
+        <label for="nomeAlterar">Nome:</label>
+        <br>
+        <input
+          type="text"
+          id="nomeAlterar"
+          name="nome"
+          class="form-control input-full"
+          required
+          minlength="5"
+          [(ngModel)]="contaParaAlterar.nome"
+          #nome="ngModel"
+          style="text-transform: uppercase;"
+        />
+        <div *ngIf="nome.invalid && nome.touched" class="error">
+          Nome é obrigatório. Deve conter pelo menos 5 caracteres.
+        </div>
+      </div>
+      <br>
+
+      <!-- CPF -->
+      <div class="form-group">
+        <label for="cpfAlterar">CPF:</label>
+        <br>
+        <input
+          type="text"
+          id="cpfAlterar"
+          name="cpf"
+          class="form-control input-full"
+          required
+          minlength="11"
+          maxlength="11"
+          pattern="^[0-9]{11}$"
+          [(ngModel)]="contaParaAlterar.cpf"
+          [disabled]="true"
+          #cpf="ngModel"
+          oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+        />
+        <div *ngIf="cpf.invalid && cpf.touched" class="error">
+          <span *ngIf="cpf.errors?.['required']">CPF é obrigatório.</span>
+          <span *ngIf="cpf.errors?.['minlength'] || cpf.errors?.['maxlength']">CPF deve ter exatamente 11 dígitos.</span>
+          <span *ngIf="cpf.errors?.['pattern']">CPF deve conter apenas números.</span>
+        </div>
+      </div>
+      <br>
+
+      <!-- Endereço -->
+      <div class="form-group">
+        <label for="enderecoAlterar">Endereço:</label>
+        <br>
+        <input
+          type="text"
+          id="enderecoAlterar"
+          name="endereco"
+          class="form-control input-full"
+          required
+          minlength="5"
+          [(ngModel)]="contaParaAlterar.endereco"
+          #endereco="ngModel"
+          style="text-transform: uppercase;"
+        />
+        <div *ngIf="endereco.invalid && endereco.touched" class="error">
+          Endereço é obrigatório. Deve conter rua e número (mínimo 5 caracteres).
+        </div>
+      </div>
+      <br>
+
+      <!-- Telefone -->
+      <div class="form-group">
+        <label for="telefoneAlterar">Telefone:</label>
+        <br>
+        <input
+          type="text"
+          id="telefoneAlterar"
+          name="telefone"
+          class="form-control input-full"
+          mask="(00) 00000-0000"
+          required
+          [(ngModel)]="contaParaAlterar.telefone"
+          #telefone="ngModel"
+        />
+        <div *ngIf="telefone.invalid && telefone.touched" class="error">
+          Telefone é obrigatório. E deve estar no formato (XX) XXXXX-XXXX.
+        </div>
+      </div>
+      <br>
+
+      <!-- CEP -->
+      <div class="form-group">
+        <label for="cepAlterar">CEP:</label>
+        <br>
+        <input
+          type="text"
+          id="cepAlterar"
+          name="cep"
+          class="form-control input-full"
+          mask="00000-000"
+          required
+          [(ngModel)]="contaParaAlterar.cep"
+          #cep="ngModel"
+        />
+        <div *ngIf="cep.invalid && cep.touched" class="error">
+          CEP é obrigatório. E deve estar no formato XXXXX-XXX.
+        </div>
+      </div>
+      <br>
+
+      <!-- Botão Alterar -->
+      <button type="submit" class="btn btn-alterar-conta" [disabled]="contaForm.invalid">
+        Alterar Conta
+      </button>
+
+    </form>
+  </div>
+</div>
+
+
+

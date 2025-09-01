@@ -2,13 +2,21 @@ import { Component, Input, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ContaService } from '../../services/conta.service';
 import { Conta } from '../../interfaces/conta';
+import { CriarContaRequest } from '../../interfaces/criarContaRequest';
+import { FormsModule } from '@angular/forms';
+import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
 
 @Component({
   selector: 'app-listar-conta',
   templateUrl: './listar-conta.component.html',
   styleUrls: ['./listar-conta.component.css'],
   standalone: true,
-  imports: [CommonModule]
+  imports: [
+    CommonModule,
+    FormsModule,
+    NgxMaskDirective,
+    NgxMaskPipe
+  ]
 })
 export class ListarContaComponent implements OnInit {
   private contaService = inject(ContaService);
@@ -21,6 +29,13 @@ export class ListarContaComponent implements OnInit {
   contaParaEncerrar: Conta | null = null;
 
   tipoAcao: 'excluir' | 'encerrar' | null = null;
+
+  modalAlterarAberto: boolean = false; // controla se o modal
+
+  contaParaAlterar: CriarContaRequest & { id: number } | null = null;
+
+
+
 
 // ngOnInit() {
 //   this.contaService.listarContas().subscribe({
@@ -55,7 +70,7 @@ ngOnInit() {
     if (!this.contaSelecionada) return;
 
     this.contaService.excluirConta(this.contaSelecionada.id).subscribe({
-      next: () => {
+      next: (res: any) => {
         this.mensagemSucesso = `Conta número ${this.contaSelecionada?.numeroConta} do cliente ${this.contaSelecionada?.cliente.nomeCliente} excluída com sucesso ✅`;
         this.contaSelecionada = null;
         this.carregarContas();
@@ -63,7 +78,10 @@ ngOnInit() {
         // Esconde a mensagem após 4 segundos
         setTimeout(() => this.mensagemSucesso = null, 4000);
       },
-      error: (err) => console.error('Erro ao excluir conta', err)
+      error: (err) => {
+        console.error('Erro ao excluir conta', err);
+        alert('Erro ao excluir conta. Tente novamente.');
+      }
     });
   }
 
@@ -89,5 +107,53 @@ confirmarEncerramento() {
     },
     error: (err) => console.error('Erro ao encerrar conta', err)
   });
+
 }
+
+
+
+// Método para abrir o modal de alteração
+abrirModalAlterar(conta: any) {
+   this.contaParaAlterar = {
+      id: conta.id,
+      nome: conta.cliente.nomeCliente,
+      cpf: conta.cliente.cpfCliente,
+      endereco: conta.cliente.endereco,
+      telefone: conta.cliente.telefone,
+      cep: conta.cliente.cep
+    };
+  this.modalAlterarAberto = true;
+}
+
+// Método para fechar o modal de alteração
+fecharModalAlterar() {
+  this.modalAlterarAberto = false;
+  this.contaParaAlterar = null;
+}
+
+
+alterarConta(contaForm: any) {
+  if (!this.contaParaAlterar || contaForm.invalid) return;
+
+  // Coloca nomes e endereços em maiúsculo
+  this.contaParaAlterar.nome = this.contaParaAlterar.nome.toUpperCase();
+  this.contaParaAlterar.endereco = this.contaParaAlterar.endereco.toUpperCase();
+
+  // Chama o serviço para fazer o PUT
+  this.contaService.alterarConta(this.contaParaAlterar).subscribe({
+    next: () => {
+      this.mensagemSucesso = `Conta alterada com sucesso para o cliente ${this.contaParaAlterar?.nome} ✅`;
+      this.modalAlterarAberto = false;
+      this.carregarContas(); // Atualiza a lista
+      setTimeout(() => this.mensagemSucesso = null, 4000);
+    },
+    error: (err) => {
+      console.error('Erro ao alterar conta', err);
+      alert('Erro ao alterar conta. Tente novamente.');
+    }
+  });
+}
+
+
+
 } // FIM

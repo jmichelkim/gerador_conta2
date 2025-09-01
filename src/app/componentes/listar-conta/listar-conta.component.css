@@ -14,6 +14,22 @@
   background-color: #d93636;
 }
 
+/* Botão excluir */
+.btn-alterar {
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 5px;
+  transition: background 0.2s ease-in-out;
+}
+
+.btn-alterar:hover {
+  background-color: #d93636;
+}
+
 /* Modal */
 .modal {
   position: fixed;
@@ -28,13 +44,14 @@
   z-index: 1000;
 }
 
+
 .modal-content {
-  background: #fff;
+  background-color: white;
   padding: 20px;
-  border-radius: 10px;
-  width: 400px;
-  text-align: center;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  width: 500px;
+  max-width: 90%;
+  position: relative;
 }
 
 .modal-actions {
@@ -89,13 +106,18 @@
 
 /* Botão Encerrar normal */
 .btn-encerrar {
-  background-color: #dc3545; /* vermelho padrão */
+  background-color: #ff4d4d;
   color: white;
   border: none;
-  padding: 5px 10px;
+  padding: 6px 10px;
   cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.3s;
+  font-size: 16px;
+  border-radius: 5px;
+  transition: background 0.2s ease-in-out;
+}
+
+.btn-encerrar:hover {
+  background-color: #d93636;
 }
 
 /* Botão Encerrar desabilitado */
@@ -103,5 +125,44 @@
   background-color: #d3d3d3; /* cinza claro */
   cursor: not-allowed;
   color: #6c757d; /* texto cinza escuro */
+}
+
+label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+input {
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
+.input-full {
+  width: 100%;       /* Ocupa toda a largura do container pai */
+  box-sizing: border-box; /* Inclui padding e border na largura */
+}
+
+.btn-alterar-conta {
+  width: 100%;       /* Ocupa toda a largura do container pai */
+  box-sizing: border-box; /* Inclui padding e border na largura */
+  border: none;
+  padding: 12px 25px;   /* espaço interno */
+  border-radius: 8px;   /* menos arredondado */
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
